@@ -106,7 +106,7 @@ pre-commit install
 pytest
 ```
 
-CI runs **ruff** (including the bandit security rules), **pytest** on Python 3.10–3.14, **pip-audit** for vulnerable dependencies, and **gitleaks** for committed secrets.
+CI runs **ruff** (including the bandit security rules), **pytest** on Python 3.10–3.14, **pip-audit** on the runtime dependencies, and **gitleaks** for committed secrets.
 
 ## License
 
