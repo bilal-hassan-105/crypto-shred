@@ -96,6 +96,8 @@ The format is fixed so other languages (a Ruby gem is planned) can read the same
 3. Python cannot reliably wipe memory, so a data key may linger in RAM until garbage-collected.
 4. Every call unwraps the key (one KMS request). Add caching if latency or cost matters, and note that a cached key survives `shred()` until it expires.
 5. SSDs and filesystems can keep remnants of deleted blocks. `secure_delete` helps but is not a forensic guarantee.
+6. **Encrypted fields can't be queried directly**: each encryption uses a fresh nonce, so `WHERE email = ...` never matches. Query by plain columns (IDs, dates), or add a blind index (a truncated HMAC of the normalised value) for exact-match lookups.
+7. **Rotate the master key with KMS automatic rotation**: it keeps the key ID and old key versions, so nothing needs re-encrypting. Pointing the alias at a *new* KMS key breaks unwrapping of existing keys until they are re-wrapped (KMS `ReEncrypt`). **Deleting the old KMS key erases every subject.**
 
 ## Development
 
