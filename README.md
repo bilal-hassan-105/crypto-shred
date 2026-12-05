@@ -50,6 +50,27 @@ shredder.decrypt("user-7f3a", blob)  # raises SubjectShredded
 
 For local development, swap `KmsKeyProvider` for `LocalKeyProvider(os.urandom(32))`.
 
+## Example: a hotel erases a guest
+
+[`examples/hotel_guest_erasure.py`](examples/hotel_guest_erasure.py) walks through a real scenario with sample guests:
+
+1. Guests book rooms. **Name, email and phone** are encrypted per guest; dates and prices stay plain for reporting.
+2. A **nightly backup** is taken.
+3. Anna asks to be forgotten, so **one key is destroyed**. No rows or backups are edited.
+4. Anna is erased in the **live database** and in the **restored backup**. Other guests are untouched.
+5. **Revenue reports still add up**, with Anna's stay counted anonymously.
+
+```bash
+python examples/hotel_guest_erasure.py
+```
+
+```
+=== 6. Someone restores last night's backup ===
+  [erased]       [erased]                   2026-03-02  3 nights   420.00 EUR
+  Lukas Becker   lukas.becker@example.com   2026-03-05  1 nights   129.00 EUR
+  Priya Sharma   priya.sharma@example.com   2026-03-07  5 nights   815.50 EUR
+```
+
 ## Design decisions
 
 1. **AES-256-GCM** for data and for local key wrapping: authenticated, so tampering is detected.
